@@ -29,7 +29,7 @@ def command(stream, *args):
 
 
 def main():
-    docker("build", "-t", IMAGE, "container")
+    docker("build", "--pull", "-t", IMAGE, "container")
     with TemporaryDirectory() as tmp:
         certs = Path(tmp)
 

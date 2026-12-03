@@ -1,6 +1,9 @@
 # Soenneker.Cloudflare.Garnet
 
-Run Microsoft Garnet 2.2.13 as a shared, in-memory cache on Cloudflare Containers. The default deployment works without Spectrum. A loopback relay lets Redis-compatible clients use the Worker's authenticated WebSocket endpoint. A Durable Object routes every connection to the same Garnet instance.
+[![Docker Hub](https://img.shields.io/docker/pulls/soenneker/cloudflare-garnet?style=for-the-badge&logo=docker&label=Docker%20Hub)](https://hub.docker.com/r/soenneker/cloudflare-garnet)
+[![Docker publish workflow](https://img.shields.io/github/actions/workflow/status/soenneker/soenneker.cloudflare.garnet/build-and-test.yml?branch=main&style=for-the-badge&label=Docker%20publish)](https://github.com/soenneker/soenneker.cloudflare.garnet/actions/workflows/build-and-test.yml)
+
+Run Microsoft Garnet as a shared, in-memory cache on Cloudflare Containers. The default deployment works without Spectrum. A loopback relay lets Redis-compatible clients use the Worker's authenticated WebSocket endpoint. A Durable Object routes every connection to the same Garnet instance.
 
 ## Deploy the cache
 
@@ -42,7 +45,7 @@ The default instance has 4 GiB of RAM. `GARNET_MEMORY_MIB` defaults to 512 MiB f
 
 ## Redis client compatibility
 
-The image pins Garnet 2.2.13 by digest and terminates TLS in Garnet. The application ACL supports common data commands and Lua. Tests exercise StackExchange.Redis strings and TTLs, locks, hashes, sorted sets, and scripts. They also exercise an ASP.NET data-protection record and a Flywheel enqueue and claim within one running instance. The ACL denies administrative operations including `SAVE`, `BGSAVE`, and `FLUSHALL`.
+The image builds from the latest upstream Garnet image and terminates TLS in Garnet. The application ACL supports common data commands and Lua. Tests exercise StackExchange.Redis strings and TTLs, locks, hashes, sorted sets, and scripts. They also exercise an ASP.NET data-protection record and a Flywheel enqueue and claim within one running instance. The ACL denies administrative operations including `SAVE`, `BGSAVE`, and `FLUSHALL`.
 
 **Redis Streams:** the tested image returns an unknown-command error for `XADD`. Workloads that depend on Streams require a different backend. [Garnet command compatibility](https://microsoft.github.io/garnet/docs/welcome/compatibility)
 
